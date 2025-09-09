@@ -1,0 +1,44 @@
+using Microsoft.AspNetCore.Mvc;
+using CMCS.Data;
+using CMCS.Models;
+using System.Linq;
+
+namespace CMCS.Controllers
+{
+    public class ClaimsController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public ClaimsController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        // GET: Claims
+        public IActionResult Index()
+        {
+            var claims = _context.Claims.ToList();
+            return View(claims);
+        }
+
+        // GET: Claims/Create
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        // POST: Claims/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Create(Claim claim)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Add(claim);
+                _context.SaveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            return View(claim);
+        }
+    }
+}
